@@ -58,9 +58,12 @@ def resolve_falkordb_url(env: Mapping[str, str] = os.environ) -> str:
 
 def describe_falkordb_url(url: str) -> str:
     """The URL with the password hidden, safe for logs."""
-    if "://" not in url or "@" not in url:
-        return url
+    if "://" not in url:
+        return "***"
     scheme, rest = url.split("://", 1)
+    if "@" not in rest:
+        # No "@" means the URL is malformed (often a typo near the password), so show nothing of it.
+        return f"{scheme}://*** (malformed: no @ before the host)"
     creds, hostpart = rest.rsplit("@", 1)
     user = creds.split(":", 1)[0]
     return f"{scheme}://{unquote(user)}:***@{hostpart}" if ":" in creds else f"{scheme}://***@{hostpart}"
