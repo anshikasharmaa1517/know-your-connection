@@ -180,10 +180,6 @@ function Shell() {
               {me.plan === 'pro' ? 'Back to Free' : 'Try Pro (demo)'}
             </button>
           </div>
-          <p className="tiny faint">
-            Model: {me.model}
-            {me.provider === 'bedrock' ? ' on AWS Bedrock' : me.provider === 'mantle' ? ' on AWS Bedrock Mantle' : me.provider === 'openai' ? ' on OpenAI' : '. Add an AWS Bedrock or OpenAI key on the server for real extraction and ranking.'}
-          </p>
         </Sheet>
       )}
     </div>
