@@ -35,8 +35,8 @@ export function SignIn({ onDone, onCancel }: { onDone: () => void; onCancel?: ()
       <div className="stack">
         <h1 className="signin-title">The people you know, sorted by what you're working toward.</h1>
         <p className="muted">
-          Bring in your LinkedIn connections, swipe to keep the ones that matter, and ask friends' agents for intros without
-          anyone's contacts changing hands.
+          Connections tells you who in your network can help you with a goal, like getting a job or meeting an investor, and
+          how to reach them, even through a friend.
         </p>
       </div>
       <form
