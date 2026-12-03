@@ -1,0 +1,27 @@
+name: Keep alive
+
+# Every 10 minutes: wake the Render app and run one tiny FalkorDB query through /api/health.
+# Regular traffic stops the free FalkorDB Cloud instance and the Render service from going idle.
+# If FalkorDB is unreachable after the retries, the run fails and GitHub emails a failure notice.
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Check the app and FalkorDB
+        run: |
+          url="https://know-your-connection-1.onrender.com/api/health"
+          for i in 1 2 3 4 5; do
+            code=$(curl -s -o body.json -w "%{http_code}" --max-time 90 "$url" || echo 000)
+            echo "Attempt $i: HTTP $code"
+            if [ "$code" = "200" ]; then cat body.json; exit 0; fi
+            sleep 30
+          done
+          echo "::error::Health check failed. FalkorDB may be paused or the app may be down."
+          cat body.json 2>/dev/null || true
+          exit 1
