@@ -62,7 +62,10 @@ def describe_falkordb_url(url: str) -> str:
         return "***"
     scheme, rest = url.split("://", 1)
     if "@" not in rest:
-        # No "@" means the URL is malformed (often a typo near the password), so show nothing of it.
+        # A plain host:port is safe to show; anything else may hold a password typed without its "@".
+        import re as _re
+        if _re.fullmatch(r"[A-Za-z0-9.-]+(:\d+)?(/\d*)?", rest):
+            return url
         return f"{scheme}://*** (malformed: no @ before the host)"
     creds, hostpart = rest.rsplit("@", 1)
     user = creds.split(":", 1)[0]
